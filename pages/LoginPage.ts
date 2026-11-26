@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { log } from '../helpers/logger';
 
 export class LoginPage extends BasePage {
   readonly makeAppointmentLink: Locator;
@@ -17,9 +18,13 @@ export class LoginPage extends BasePage {
     this.appointmentHeading = page.locator('h2');
   }
 
-  async open(): Promise<void> { await this.navigate('/'); }
+  async open(): Promise<void> {
+    await log('info', 'Open the appointment login page');
+    await this.navigate('/');
+  }
 
   async login(username: string, password: string): Promise<void> {
+    await log('info', 'Log in to the appointment application');
     await this.click(this.makeAppointmentLink);
     await this.fill(this.username, username);
     await this.fill(this.password, password);

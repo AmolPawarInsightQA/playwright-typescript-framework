@@ -1,9 +1,11 @@
 import { Locator, Page, expect } from "@playwright/test";
+import {log} from "../helpers/logger"
 
 export class BasePage {
   constructor(protected readonly page: Page) {}
 
   async navigate(path = "/"): Promise<void> {
+    await log("info", `Navigate to URL ${path}`);
     await this.page.goto(path);
   }
   async click(locator: Locator): Promise<void> {
@@ -25,6 +27,7 @@ export class BasePage {
     await locator.check();
   }
   async waitForVisible(locator: Locator): Promise<void> {
+    await log("info", `wait for locator to be visible`);
     await locator.waitFor({ state: "visible" });
   }
   async getText(locator: Locator): Promise<string> {

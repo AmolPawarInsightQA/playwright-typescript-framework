@@ -7,6 +7,7 @@
     "test:@regression": "npx playwright test --grep @regression",
     "test:headed": "npx playwright test --headed",
     "test:page-navigation": "npx playwright test tests/pageNavigation.spec.ts --headed",
+    "test:new": "npx playwright test tests/course-enrollment.spec.ts --headed",
     "test:debug": "npx playwright test --debug",
     "test:chrome": "npx playwright test --project=chromium",
     "report": "npx playwright show-report",
@@ -18,6 +19,7 @@
     "@types/node": "^24.10.0",
     "allure-commandline": "^2.34.1",
     "allure-playwright": "^3.4.2",
+    "chalk": "^6.0.1",
     "dotenv": "^17.2.3",
     "typescript": "^5.9.3"
   }

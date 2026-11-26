@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { log } from '../helpers/logger';
 
 export class PageNavigation extends BasePage {
   readonly youtubeButton: Locator;
@@ -19,21 +20,24 @@ export class PageNavigation extends BasePage {
     this.welcomeMessage = page.getByText('Welcome Admin Manager to Learn Automation Courses', { exact: true });
   }
 
-  async openLoginPage(): Promise<void> {
-    await this.page.goto('https://freelance-learn-automation.vercel.app/login');
+  async openLoginPage(url: string): Promise<void> {
+    await log('info', 'Open the course application login page');
+    await this.navigate(url);
   }
 
   async openSocialPage(button: Locator): Promise<Page> {
+    await log('info', 'Open a social media page in a new tab');
     const newPagePromise = this.page.context().waitForEvent('page');
-    await button.click();
+    await this.click(button);
     const newPage = await newPagePromise;
     await newPage.waitForLoadState('domcontentloaded');
     return newPage;
   }
 
   async login(email: string, password: string): Promise<void> {
-    await this.email.fill(email);
-    await this.password.fill(password);
-    await this.signInButton.click();
+    await log('info', 'Sign in to the course application');
+    await this.fill(this.email, email);
+    await this.fill(this.password, password);
+    await this.click(this.signInButton);
   }
 }
