@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","1098","Test checkbox and radio button","chromium","2026-11-26","passed","2026-11-26","Should able to make an appointment","appointment.spec.ts","",""
+"","708","Reject invalid username and password","chromium","2026-11-26","passed","2026-11-26","Login","login.spec.ts","",""
+"","10899","Reject empty username and password","chromium","2026-11-26","failed","2026-11-26","Login","login.spec.ts","",""
+"","868","enroll in Playwright Automation course","chromium","2026-11-26","failed","2026-11-26","Course enrollment","course-enrollment.spec.ts","",""
+"","16299","social links open the expected pages and user can sign in","chromium","2026-11-26","failed","2026-11-26","","pageNavigation.spec.ts","",""
+"","865","Successful login with valid demo credentials","chromium","2026-11-26","passed","2026-11-26","Login","login.spec.ts","",""
+"","220","seed","chromium","2026-11-26","passed","2026-11-26","Test group","seed.spec.ts","",""
