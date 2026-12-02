@@ -1,0 +1,3 @@
+[INFO]: Open the course application login page
+[INFO]: Navigate to URL /
+[INFO]: Sign in to the course application
