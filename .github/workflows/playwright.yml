@@ -33,11 +33,38 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
       - name: Run all Playwright tests
+        id: playwright-all
         if: github.event_name != 'workflow_dispatch'
+        continue-on-error: true
         run: npm run test
       - name: Run regression tests
+        id: playwright-regression
         if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: npm run 'test:@regression'
+      - name: Prepare AI failure analysis
+        if: always()
+        shell: bash
+        run: node scripts/prepare-failure-analysis.mjs
+      - name: Run Failure Analyzer Agent
+        if: always() && vars.ENABLE_AI_FAILURE_ANALYSIS == 'true'
+        shell: bash
+        continue-on-error: true
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          npm install --global @github/copilot
+          copilot --agent=failure-analyzer --prompt "$(cat ai-analysis/copilot-prompt.md)" > ai-analysis/copilot-output.txt
+          if [ -s ai-analysis/copilot-output.txt ]; then
+            cp ai-analysis/copilot-output.txt ai-analysis/failure-analysis.md
+          fi
+      - name: Upload AI failure analysis
+        if: always() && hashFiles('ai-analysis/failure-analysis.md') != ''
+        uses: actions/upload-artifact@v5
+        with:
+          name: ai-failure-analysis-${{ github.run_number }}
+          path: ai-analysis/
+          retention-days: 30
       - name: Generate Allure report
         if: always()
         run: |
@@ -58,6 +85,12 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report/
+          retention-days: 30
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-test-results-${{ github.run_number }}
+          path: test-results/
           retention-days: 30
       - name: Checkout GitHub Pages reports
         if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && hashFiles('allure-report/index.html') != ''
@@ -83,3 +116,17 @@ jobs:
         run: |
           echo "### Allure report" >> "$GITHUB_STEP_SUMMARY"
           echo "[Open report for run ${GITHUB_RUN_NUMBER}](https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/reports/${GITHUB_RUN_NUMBER}/)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Add AI analysis to run summary
+        if: always() && hashFiles('ai-analysis/failure-analysis.md') != ''
+        shell: bash
+        run: |
+          echo '### Playwright AI Failure Analysis' >> "$GITHUB_STEP_SUMMARY"
+          cat ai-analysis/failure-analysis.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve original Playwright test status
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.playwright-all.outcome }}" = "failure" ] || [ "${{ steps.playwright-regression.outcome }}" = "failure" ]; then
+            echo "The Playwright test step failed; preserving its original workflow failure status."
+            exit 1
+          fi

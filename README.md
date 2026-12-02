@@ -46,6 +46,10 @@ Failure/debug artifacts:
 - Video: `retain-on-failure`
 - Trace: `on-first-retry`
 
+## AI Failure Analysis
+
+See [AI Failure Analyzer Setup](docs/AI-Failure-Analyzer-Setup.md) for VS Code and GitHub Actions usage.
+
 ## Timeouts
 
 Timeout values are maintained in `.env` and loaded by `config/environment.ts`:

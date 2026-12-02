@@ -19,7 +19,8 @@ export default defineConfig({
   globalTeardown: require.resolve('./global/global-teardown'),
   reporter: [
     ['html', { open: 'never' }],
-    ['allure-playwright', { resultsDir: 'allure-results' }]
+    ['allure-playwright', { resultsDir: 'allure-results' }],
+    ['json', { outputFile: 'test-results/results.json' }]
   ],
   use: {
     baseURL: env.baseURL,
@@ -27,7 +28,7 @@ export default defineConfig({
     navigationTimeout: env.navigationTimeout,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
     headless: true
   },
   projects: [

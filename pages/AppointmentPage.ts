@@ -9,7 +9,7 @@ export class AppointmentPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.readmission = page.getByLabel('Apply for hospital readmission');
-    this.medicare = page.getByLabel('Medicare');
-    this.none = page.getByLabel('None');
+    this.medicare = page.getByLabel('MedicareTestMe'); //Medicare
+    this.none = page.getByLabel('NotNone'); //None
   }
 }
