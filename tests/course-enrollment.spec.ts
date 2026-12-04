@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/testFixtures';
 import { env } from '../config/environment';
 
 test.describe('Course enrollment', { tag: '@regression' }, () => {
-  test('enroll in Playwright Automation course', async ({ page, pageNavigation, courseEnrollmentPage }) => {
+  test('COURSE- Enroll in Playwright Automation course', async ({ page, pageNavigation, courseEnrollmentPage }) => {
     await pageNavigation.openLoginPage(env.courseAppUrl!);
     await pageNavigation.login(env.courseAppEmail!, env.courseAppPassword!);
     await expect(pageNavigation.welcomeMessage).toBeVisible();

@@ -7,7 +7,7 @@ test.describe('Should able to make an appointment', { tag: '@regression' }, () =
     await loginPage.login(env.app_username, env.app_password);
   });
 
-  test('Test checkbox and radio button', async ({ appointmentPage }) => {
+  test('Fill make appointment form', async ({ appointmentPage }) => {
     await appointmentPage.checkCheckbox(appointmentPage.readmission);
     await expect(appointmentPage.readmission).toBeChecked();
     await appointmentPage.uncheckCheckbox(appointmentPage.readmission);
